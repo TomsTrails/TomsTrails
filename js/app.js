@@ -144,7 +144,7 @@ function filteredRoutes(){
   const f=document.getElementById('q').value.toLowerCase();
   return routes.filter(r=>r._sheet_id !== undefined && (r.date+' '+displayDate(r.date)+' '+r.title).toLowerCase().includes(f)).sort((a,b)=>b.date.localeCompare(a.date));
 }
-const MASTER_TOTALS = {hikes:105, peaks:188, km:1330.14, gain:61304, time:'278:13 h'};
+const MASTER_TOTALS = {hikes:107, peaks:189, km:1366.76, gain:62152, time:'285:05 h'};
 function updateSummary(){
   // Overall totals are retained as the source of truth; the former bottom statistics strip has been removed.
 }
