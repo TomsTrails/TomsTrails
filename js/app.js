@@ -125,7 +125,7 @@ window.openVideoForRoute=function(routeId){
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open-video');
 };
 window.openVideoGallery=function(){
-  const vids=allVideos();
+  const vids=allVideos().sort((a,b)=>b.routeDate.localeCompare(a.routeDate)).slice(0,16);
   const modal=document.getElementById('videoModal'), content=document.getElementById('videoModalContent');
   content.innerHTML=`<h2>Tom's Trails Videos</h2><div class="video-gallery">${vids.map(v=>`<button class="video-card" type="button" data-video-id="${escapeHtml(v.id)}" data-video-title="${escapeHtml(v.title)}" data-video-url="${escapeHtml(v.url)}"><img src="${videoThumb(v.id)}" alt=""><span class="video-card-body"><span class="video-card-title">${escapeHtml(v.title)}</span><br><span class="video-card-meta">${displayDate(v.routeDate)} · ${escapeHtml(v.routeTitle)}</span></span></button>`).join('')}</div>`;
   content.querySelectorAll('.video-card').forEach(btn=>btn.addEventListener('click',()=>openVideo(btn.dataset.videoId, btn.dataset.videoTitle, btn.dataset.videoUrl)));
@@ -144,7 +144,7 @@ function filteredRoutes(){
   const f=document.getElementById('q').value.toLowerCase();
   return routes.filter(r=>r._sheet_id !== undefined && (r.date+' '+displayDate(r.date)+' '+r.title).toLowerCase().includes(f)).sort((a,b)=>b.date.localeCompare(a.date));
 }
-const MASTER_TOTALS = {hikes:111, peaks:198, km:1437.72, gain:63813, time:'298:32 h'};
+const MASTER_TOTALS = {hikes:114, peaks:209, km:1483.25, gain:65196, time:'307:44 h'};
 function updateSummary(){
   // Overall totals are retained as the source of truth; the former bottom statistics strip has been removed.
 }
